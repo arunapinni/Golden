@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aruna Pinni — About</title>
+<meta name="description" content="Aruna Pinni helps leaders turn ideas into mindset, and mindset into action.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171B22;
+    --ivory:#FAF6EF;
+    --ivory-dim:#F1EBDD;
+    --ochre:#C08A3E;
+    --clay:#B6674D;
+    --sage:#6E7C5E;
+    --line:rgba(23,27,34,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--ochre); color:var(--ivory); }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ochre);
+  }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:450; letter-spacing:-0.01em; }
+
+  a{ color:inherit; }
+
+  /* --- signature flowing path --- */
+  .shift-path{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:0;
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .shift-path path{
+    fill:none;
+    stroke:var(--ochre);
+    stroke-width:1.3;
+    stroke-dasharray:6 2400;
+    animation:draw 3.5s ease-out forwards;
+    animation-delay:0.2s;
+  }
+  @keyframes draw{
+    to{ stroke-dasharray:2400 2400; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .shift-path path{ animation:none; stroke-dasharray:2400 0; }
+  }
+
+  main{ position:relative; z-index:1; }
+
+  /* --- nav --- */
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.6rem clamp(1.5rem,5vw,4rem);
+    position:relative;
+    z-index:2;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    font-weight:600;
+  }
+  nav a{ text-decoration:none; font-size:0.9rem; color:var(--ink); opacity:0.75; }
+  nav a:hover{ opacity:1; }
+
+  /* --- hero --- */
+  .hero{
+    padding:5vh clamp(1.5rem,5vw,4rem) 8vh;
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:3rem;
+    align-items:end;
+    min-height:78vh;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    line-height:1.04;
+    margin-top:1rem;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--clay);
+  }
+  .hero-sub{
+    max-width:46ch;
+    margin-top:1.6rem;
+    font-size:1.08rem;
+    color:rgba(23,27,34,0.75);
+  }
+  .hero-portrait{
+    aspect-ratio:3/4;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(192,138,62,0.35), transparent 60%),
+      linear-gradient(160deg, #E6DCC6, #CBB98F 55%, #A98F5C);
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-portrait::after{
+    content:"A.P.";
+    position:absolute;
+    bottom:1.2rem; left:1.2rem;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.4rem;
+    color:var(--ivory);
+    opacity:0.85;
+  }
+
+  section{
+    padding:6vh clamp(1.5rem,5vw,4rem);
+    border-top:1px solid var(--line);
+  }
+
+  /* --- philosophy / letter --- */
+  .letter{
+    max-width:62ch;
+    margin:0 auto;
+  }
+  .letter .eyebrow{ display:block; margin-bottom:1.2rem; }
+  .letter p{
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight:300;
+    line-height:1.5;
+  }
+  .letter p + p{ margin-top:1.4rem; }
+  .letter .sign{
+    margin-top:2rem;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--clay);
+  }
+
+  /* --- journey timeline (real chronology, so numbering/order is meaningful) --- */
+  .journey-head{ margin-bottom:3rem; }
+  .journey-head h2{ font-size:clamp(1.8rem,3.5vw,2.6rem); margin-top:0.6rem; }
+  .timeline{
+    display:flex;
+    flex-direction:column;
+  }
+  .tl-row{
+    display:grid;
+    grid-template-columns:7rem 1fr;
+    gap:2rem;
+    padding:1.8rem 0;
+    border-top:1px solid var(--line);
+  }
+  .tl-row:last-child{ border-bottom:1px solid var(--line); }
+  .tl-year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    color:var(--sage);
+    padding-top:0.2rem;
+  }
+  .tl-row h3{ font-size:1.3rem; font-weight:450; }
+  .tl-row p{ margin-top:0.4rem; color:rgba(23,27,34,0.72); max-width:60ch; }
+
+  /* --- approach pillars --- */
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:3rem;
+  }
+  .pillar{
+    background:var(--ivory);
+    padding:2.4rem 2rem;
+  }
+  .pillar .eyebrow{ display:block; margin-bottom:1rem; }
+  .pillar h3{ font-size:1.25rem; margin-bottom:0.7rem; }
+  .pillar p{ color:rgba(23,27,34,0.72); font-size:0.96rem; }
+
+  /* --- quote break --- */
+  .quote-break{
+    background:var(--ink);
+    color:var(--ivory-dim);
+    text-align:center;
+    padding:9vh clamp(1.5rem,5vw,4rem);
+  }
+  .quote-break blockquote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(1.5rem, 3.4vw, 2.4rem);
+    max-width:38ch;
+    margin:0 auto;
+    line-height:1.35;
+  }
+  .quote-break cite{
+    display:block;
+    margin-top:1.5rem;
+    font-family:'JetBrains Mono', monospace;
+    font-style:normal;
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ochre);
+  }
+
+  /* --- contact / footer --- */
+  footer{
+    padding:8vh clamp(1.5rem,5vw,4rem) 4vh;
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:2rem;
+  }
+  footer h2{
+    font-size:clamp(2rem, 4.5vw, 3.2rem);
+    max-width:14ch;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    margin-top:1.8rem;
+    padding:0.85rem 1.6rem;
+    background:var(--ink);
+    color:var(--ivory);
+    text-decoration:none;
+    font-size:0.92rem;
+    border-radius:2px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .cta:hover{ background:var(--clay); transform:translateY(-2px); }
+  .footer-meta{
+    font-size:0.9rem;
+    color:rgba(23,27,34,0.6);
+    align-self:end;
+  }
+  .footer-meta div + div{ margin-top:0.5rem; }
+  .fine-print{
+    grid-column:1/-1;
+    margin-top:5vh;
+    padding-top:1.6rem;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:rgba(23,27,34,0.5);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:0.5rem;
+  }
+
+  @media (max-width: 800px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-portrait{ order:-1; max-width:220px; }
+    .pillars{ grid-template-columns:1fr; }
+    footer{ grid-template-columns:1fr; }
+    .tl-row{ grid-template-columns:1fr; gap:0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+  <nav>
+    <div class="brand">Aruna Pinni</div>
+    <a href="#contact">Get in touch →</a>
+  </nav>
+
+  <section class="hero" style="border-top:none;">
+    <div>
+      <span class="eyebrow">About</span>
+      <h1>Turning ideas into <em>mindset</em>, and mindset into action.</h1>
+      <p class="hero-sub">Aruna Pinni works with leaders and organizations who are ready to move past strategy decks and into the habits, culture, and conscious decisions that actually change how a company grows.</p>
+    </div>
+    <div class="hero-portrait" role="img" aria-label="Portrait placeholder for Aruna Pinni"></div>
+  </section>
+
+  <section class="philosophy">
+    <div class="letter">
+      <span class="eyebrow">Philosophy</span>
+      <p>I don't believe transformation starts with a framework. It starts with a shift — a moment where a leader stops managing symptoms and starts addressing the mindset underneath them.</p>
+      <p>My work sits at the intersection of conscious leadership and practical execution: personalized enough to fit how you actually think, and structured enough to produce outcomes your board can see.</p>
+      <p class="sign">— Aruna</p>
+    </div>
+  </section>
+
+  <section class="journey">
+    <div class="journey-head">
+      <span class="eyebrow">The Journey</span>
+      <h2>How this practice came to be</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-year">2011</div>
+        <div>
+          <h3>Inside the organization</h3>
+          <p>Began in operations leadership roles, learning firsthand how good strategy quietly fails when culture and mindset aren't part of the plan.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">2016</div>
+        <div>
+          <h3>First cohort</h3>
+          <p>Started coaching a small group of mid-level managers through a values-based leadership program — the seed of what would become a full practice.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">2020</div>
+        <div>
+          <h3>Building the framework</h3>
+          <p>Codified the "Idea → Mindset → Action" method after seeing the same pattern repeat across dozens of leadership transitions.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">Today</div>
+        <div>
+          <h3>Full-time practice</h3>
+          <p>Works with executives and organizations on conscious leadership, culture design, and the personalized development plans that make growth durable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach">
+    <span class="eyebrow">The Approach</span>
+    <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem); margin-top:0.6rem;">Three things every engagement includes</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="eyebrow">01</span>
+        <h3>Conscious diagnosis</h3>
+        <p>Before any plan is built, we get honest about what's actually driving current behavior — not just what the org chart says should be happening.</p>
+      </div>
+      <div class="pillar">
+        <span class="eyebrow">02</span>
+        <h3>Personalized development</h3>
+        <p>No two leaders get the same plan. Development is shaped around how you think, decide, and lead — not a generic competency model.</p>
+      </div>
+      <div class="pillar">
+        <span class="eyebrow">03</span>
+        <h3>Measured outcomes</h3>
+        <p>Mindset work only matters if it shows up in results. Every engagement is tied back to business outcomes your team can point to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-break" style="border-top:none;">
+    <blockquote>“You can't scale a business past the mindset of the people leading it.”</blockquote>
+    <cite>Aruna Pinni</cite>
+  </section>
+
+  <footer id="contact">
+    <h2>Ready to shift how your team thinks?</h2>
+    <div class="footer-meta">
+      <div>hello@arunapinni.com</div>
+      <div>Speaking · Coaching · Advisory</div>
+    </div>
+    <a class="cta" href="mailto:hello@arunapinni.com">Start a conversation →</a>
+    <div class="fine-print">
+      <span>© 2026 Aruna Pinni</span>
+      <span>Based worldwide, working globally</span>
+    </div>
+  </footer>
+
+</main>
+
+</body>
+</html>
